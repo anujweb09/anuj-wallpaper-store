@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>Anuj Wallpapers | Premium 4K Wallpapers</title>
+<meta name="description" content="Explore premium 4K mobile wallpapers, AMOLED backgrounds, royal lion wallpapers and luxury designs by Anuj Mane.">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:#080808;
+  color:#fff;
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:22px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #28200e;
+}
+.logo{font-size:23px;font-weight:bold;color:#e9bd55}
+.logo span{color:white}
+nav a{
+  color:#ddd;text-decoration:none;
+  margin-left:22px;font-size:14px
+}
+.hero{
+  text-align:center;
+  padding:90px 20px 75px;
+  background:radial-gradient(ellipse at top,#38260b,#080808 70%);
+}
+.hero h1{
+  font-size:clamp(36px,7vw,65px);
+  margin-bottom:18px;
+}
+.hero h1 span{color:#e9bd55}
+.hero p{color:#bbb;line-height:1.7}
+.btn{
+  display:inline-block;
+  margin-top:25px;
+  padding:14px 27px;
+  background:#e9bd55;color:#080808;
+  text-decoration:none;font-weight:bold;
+  border-radius:7px;
+}
+section{padding:55px 7%}
+.heading{text-align:center;margin-bottom:35px}
+.heading h2{font-size:30px;color:#e9bd55}
+.heading p{color:#aaa;margin-top:10px}
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+.card{
+  background:#151515;
+  border:1px solid #302819;
+  border-radius:12px;
+  overflow:hidden;
+}
+.card img{
+  width:100%;height:330px;
+  object-fit:cover;display:block;
+  background:#201b10;
+}
+.info{padding:16px}
+.info h3{font-size:16px;margin-bottom:9px}
+.info p{color:#aaa;font-size:13px}
+.download{
+  display:block;text-align:center;
+  padding:11px;margin-top:15px;
+  color:#080808;background:#e9bd55;
+  text-decoration:none;font-weight:bold;
+  border-radius:5px;
+}
+.premium{
+  text-align:center;
+  background:linear-gradient(120deg,#241907,#111);
+  border:1px solid #80612a;
+  border-radius:15px;
+  padding:40px 20px;
+}
+.premium h2{color:#e9bd55;margin-bottom:15px}
+.premium p{color:#ccc;line-height:1.7}
+footer{
+  text-align:center;padding:30px 15px;
+  border-top:1px solid #302819;
+  color:#aaa;font-size:13px;
+}
+footer strong{color:#e9bd55}
+@media(max-width:750px){
+  .gallery{grid-template-columns:repeat(2,1fr);gap:12px}
+  header{padding:18px 5%}
+  nav a{margin-left:10px;font-size:12px}
+  section{padding:40px 5%}
+  .card img{height:240px}
+}
+@media(max-width:420px){
+  .gallery{grid-template-columns:1fr 1fr}
+  .card img{height:210px}
+  .info{padding:11px}
+  .info h3{font-size:14px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ANUJ <span>WALLPAPERS</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#gallery">Wallpapers</a>
+    <a href="#premium">Premium</a>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+  <h1>MAKE YOUR PHONE<br><span>LOOK ROYAL.</span></h1>
+  <p>Discover beautiful 4K wallpapers, AMOLED backgrounds<br>
+  and exclusive luxury designs.</p>
+  <a href="#gallery" class="btn">EXPLORE WALLPAPERS</a>
+</div>
+
+<section id="gallery">
+  <div class="heading">
+    <h2>Our Wallpaper Collection</h2>
+    <p>Discover your favourite background.</p>
+  </div>
+
+  <div class="gallery" id="wallpapers"></div>
+</section>
+
+<section id="premium">
+  <div class="premium">
+    <h2>PREMIUM COLLECTION</h2>
+    <p>Exclusive wallpaper collections are coming soon.<br>
+    Stay connected for new designs and updates.</p>
+    <a href="#gallery" class="btn">EXPLORE COLLECTION</a>
+  </div>
+</section>
+
+<footer>
+  <p>Designed by <strong>Anuj Mane</strong></p>
+  <p style="margin-top:10px">© 2026 ANUJ WALLPAPERS. All Rights Reserved.</p>
+</footer>
+
+<script>
+const wallpaperList = [
+  "Royal White Lion",
+  "Golden Liquid Waves",
+  "Moonlight Galaxy",
+  "Golden Moon Waterfall",
+  "Majestic Wolf",
+  "White Wolf Blue Moon",
+  "Royal White Lion",
+  "White Lion Palace",
+  "Royal Lion Kingdom",
+  "White Lion King"
+];
+
+const gallery = document.getElementById("wallpapers");
+
+wallpaperList.forEach((name,index)=>{
+  const number = String(index+1).padStart(2,"0");
+  const file = `wallpaper-${number}.jpg`;
+
+  gallery.innerHTML += `
+    <div class="card">
+      <img src="wallpapers/${file}"
+           alt="${name} 4K Wallpaper"
+           loading="lazy">
+      <div class="info">
+        <h3>${name}</h3>
+        <p>Premium Mobile Wallpaper</p>
+        <a class="download"
+           href="wallpapers/${file}"
+           download="${file}">
+           DOWNLOAD
+        </a>
+      </div>
+    </div>
+  `;
+});
+</script>
+
+</body>
+</html>
